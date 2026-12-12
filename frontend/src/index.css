@@ -1,0 +1,864 @@
+@import "tailwindcss";
+
+
+/* ==========================================
+   EXISTING AURORA-26 THEME
+========================================== */
+
+@theme {
+  --color-space: #070B14;
+  --color-panel: #0C1424;
+  --color-panel2: #111B31;
+  --color-edge: #1B2947;
+  --color-edge2: #2C3F66;
+  --color-ink: #E8EEF9;
+  --color-mute: #8DA2C0;
+  --color-dim: #5D7295;
+  --color-gold: #F6B94D;
+  --color-goldsoft: #FCD88A;
+  --color-good: #3DDC97;
+  --color-bad: #FF6B6B;
+  --color-warn: #FFB454;
+  --color-info: #6FC3FF;
+}
+
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+
+body {
+  margin: 0;
+
+  background: #070B14;
+
+  color: var(--color-ink);
+
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+
+.num {
+  font-family:
+    ui-monospace,
+    "Cascadia Mono",
+    Consolas,
+    "JetBrains Mono",
+    monospace;
+}
+
+
+/* ==========================================
+   EXISTING STARFIELD
+========================================== */
+
+.star {
+  position: absolute;
+
+  border-radius: 9999px;
+
+  background: #fff;
+
+  animation:
+    twinkle var(--dur)
+    ease-in-out var(--delay)
+    infinite;
+}
+
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: .12;
+  }
+
+  50% {
+    opacity: .85;
+  }
+}
+
+
+.aurora {
+  background:
+
+    radial-gradient(
+      900px 420px at 85% -10%,
+      rgba(63,220,151,.07),
+      transparent 60%
+    ),
+
+    radial-gradient(
+      800px 380px at 8% -5%,
+      rgba(246,185,77,.06),
+      transparent 60%
+    ),
+
+    radial-gradient(
+      1200px 700px at 50% 120%,
+      rgba(111,195,255,.05),
+      transparent 65%
+    );
+}
+
+
+/* ==========================================
+   EXISTING SHIP ANIMATION
+========================================== */
+
+@keyframes shipDrift {
+
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+
+  50% {
+    transform: translate(-50%, -72%);
+  }
+
+}
+
+
+.ship-drift {
+  animation: shipDrift 2.4s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   RETURN READINESS ANIMATION
+========================================== */
+
+@keyframes glowPulse {
+
+  0%, 100% {
+    box-shadow:
+      0 0 12px rgba(61,220,151,.45),
+      0 0 32px rgba(61,220,151,.18);
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px rgba(61,220,151,.75),
+      0 0 52px rgba(61,220,151,.3);
+  }
+
+}
+
+
+.glow-ready {
+  animation: glowPulse 2.2s ease-in-out infinite;
+}
+
+
+@keyframes blink {
+
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .25;
+  }
+
+}
+
+
+.blink {
+  animation: blink 1.1s step-end infinite;
+}
+
+
+/* ==========================================
+   NOVA ANIMATION
+========================================== */
+
+@keyframes novaDots {
+
+  0% {
+    opacity: .2;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: .2;
+  }
+
+}
+
+
+.nova-dot {
+  animation: novaDots 1.2s ease-in-out infinite;
+}
+
+
+.nova-dot:nth-child(2) {
+  animation-delay: .18s;
+}
+
+
+.nova-dot:nth-child(3) {
+  animation-delay: .36s;
+}
+
+
+/* ==========================================
+   CHRISTMAS SNOW ANIMATION
+========================================== */
+
+.snowflake {
+
+  position: absolute;
+
+  top: -4%;
+
+  color: rgba(232,238,249,.75);
+
+  animation:
+    snowFall var(--dur)
+    linear var(--delay)
+    infinite;
+
+}
+
+
+@keyframes snowFall {
+
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  8%, 92% {
+    opacity: .9;
+  }
+
+  100% {
+    transform: translateY(108vh) rotate(300deg);
+    opacity: 0;
+  }
+
+}
+
+
+/* ==========================================
+   SCROLLBARS
+========================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2C3F66 transparent;
+}
+
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+
+*::-webkit-scrollbar-thumb {
+  background: #2C3F66;
+  border-radius: 8px;
+}
+
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* ==========================================
+   INPUT FOCUS
+========================================== */
+
+select,
+input,
+textarea {
+  outline: none;
+}
+
+
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+
+  border-color: var(--color-gold) !important;
+
+  box-shadow:
+    0 0 0 1px var(--color-gold);
+
+}
+
+
+/* ==========================================
+   NEW SPACE STATION ENTRANCE
+========================================== */
+
+.cabin-scene {
+
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px clamp(12px, 3vw, 48px);
+
+  gap: 15px;
+
+  background:
+
+    radial-gradient(
+      ellipse at 50% 36%,
+      #182a43 0%,
+      #070b14 67%
+    );
+
+  animation: cabinFade .6s ease-out;
+
+}
+
+
+/* ==========================================
+   CABIN HEADER AND FOOTER
+========================================== */
+
+.cabin-heading,
+.cabin-footer {
+
+  width: 100%;
+  max-width: 1440px;
+
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+
+}
+
+
+.cabin-kicker {
+
+  color: #8da2c0;
+
+  font-family:
+    ui-monospace,
+    Consolas,
+    monospace;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: .19em;
+
+}
+
+
+.cabin-heading h1 {
+
+  color: #e8eef9;
+
+  font-size: clamp(20px, 2.5vw, 34px);
+
+  font-weight: 650;
+
+  line-height: 1.15;
+
+  margin-top: 4px;
+
+}
+
+
+.cabin-status {
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #9eb6d0;
+
+  font:
+    10px
+    ui-monospace,
+    Consolas,
+    monospace;
+
+  letter-spacing: .12em;
+
+  white-space: nowrap;
+
+}
+
+
+.cabin-status-light {
+
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #3ddc97;
+
+  box-shadow:
+    0 0 10px #3ddc97;
+
+}
+
+
+/* ==========================================
+   SPACE STATION SCENE CONTAINER
+========================================== */
+
+.cabin-stage {
+
+  position: relative;
+
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 1440px;
+
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+
+  border: 1px solid #3a506d;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 22px 75px #0009,
+    0 0 40px #68b9ff0b;
+
+  background: #0b1220;
+
+  container-type: inline-size;
+
+}
+
+
+.cabin-art {
+
+  display: block;
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+}
+
+
+/* ==========================================
+   INTERACTIVE COMPUTER SCREEN
+
+   Coordinates correspond to the SVG
+   monitor screen in IntroScene.jsx.
+
+   x = 836
+   y = 418
+   width = 329
+   height = 180
+
+========================================== */
+
+.cabin-terminal {
+
+  position: absolute;
+
+  left: 58.05556%;
+
+  top: 51.60494%;
+
+  width: 22.84722%;
+
+  height: 22.22222%;
+
+  z-index: 2;
+
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5%;
+
+  padding: 3%;
+
+  overflow: hidden;
+
+
+  border: 1px solid #3ddc9766;
+
+  border-radius: 5px;
+
+
+  background:
+
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      #6fc3ff08 4px
+    ),
+
+    radial-gradient(
+      ellipse,
+      #163c42,
+      #07151e 75%
+    );
+
+
+  box-shadow:
+    0 0 22px #3ddc9726,
+    inset 0 0 20px #3ddc970e;
+
+
+  color: #e8eef9;
+
+  cursor: pointer;
+
+
+  transition:
+    border-color .2s,
+    box-shadow .2s,
+    filter .2s;
+
+
+  font-family:
+    ui-monospace,
+    Consolas,
+    monospace;
+
+  text-align: center;
+
+}
+
+
+/* COMPUTER HOVER EFFECT */
+
+.cabin-terminal:hover,
+.cabin-terminal:focus-visible {
+
+  border-color: #f6b94d;
+
+  box-shadow:
+    0 0 35px #3ddc9777,
+    inset 0 0 18px #3ddc9722;
+
+  filter: brightness(1.2);
+
+  outline: 2px solid #f6b94d;
+
+  outline-offset: 3px;
+
+}
+
+
+/* COMPUTER SCREEN STATUS */
+
+.cabin-terminal-status {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: clamp(5px, .82cqw, 12px);
+
+  color: #3ddc97;
+
+  white-space: nowrap;
+
+}
+
+
+/* AURORA-26 SCREEN TITLE */
+
+.cabin-terminal-name {
+
+  font-size: clamp(9px, 2.15cqw, 31px);
+
+  color: #f6b94d;
+
+  font-weight: 800;
+
+  letter-spacing: .06em;
+
+  white-space: nowrap;
+
+}
+
+
+/* NOVA SCREEN SUBTITLE */
+
+.cabin-terminal-subtitle {
+
+  font-size: clamp(5px, .85cqw, 12px);
+
+  color: #a6c6db;
+
+  white-space: nowrap;
+
+}
+
+
+/* COMPUTER ACCESS TEXT */
+
+.cabin-terminal-enter {
+
+  font-size: clamp(6px, .95cqw, 14px);
+
+  color: #3ddc97;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  animation:
+    terminalPulse 2.2s ease-in-out infinite;
+
+}
+
+
+/* ==========================================
+   CABIN FOOTER TEXT
+========================================== */
+
+.cabin-footer p:not(.cabin-kicker) {
+
+  font-size: clamp(12px, 1.2vw, 16px);
+
+  color: #d6e1ee;
+
+  margin-top: 5px;
+
+}
+
+
+/* ==========================================
+   ACCESS AND RETURN BUTTONS
+========================================== */
+
+.cabin-access-button,
+.cabin-return-bar button {
+
+  cursor: pointer;
+
+  border: 1px solid #f6b94d66;
+
+  background: #f6b94d10;
+
+  color: #f6b94d;
+
+  padding: 10px 16px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+
+  font-weight: 650;
+
+  transition:
+    background .2s,
+    border-color .2s;
+
+}
+
+
+.cabin-access-button:hover,
+.cabin-return-bar button:hover {
+
+  background: #f6b94d24;
+
+  border-color: #f6b94d;
+
+}
+
+
+.cabin-access-button:focus-visible,
+.cabin-return-bar button:focus-visible {
+
+  outline: 2px solid #f6b94d;
+
+  outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   RETURN TO CABIN BAR
+========================================== */
+
+.cabin-return-bar {
+
+  position: relative;
+
+  z-index: 11;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding: 10px 16px;
+
+  border-bottom: 1px solid #1b2947;
+
+  background: #0c1424;
+
+}
+
+
+.cabin-return-bar span {
+
+  color: #8da2c0;
+
+  font:
+    10px
+    ui-monospace,
+    Consolas,
+    monospace;
+
+  letter-spacing: .12em;
+
+}
+
+
+/* ==========================================
+   CABIN ENTRANCE ANIMATION
+========================================== */
+
+@keyframes cabinFade {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+
+@keyframes terminalPulse {
+
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .55;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 640px) {
+
+  .cabin-heading,
+  .cabin-footer {
+
+    align-items: flex-start;
+
+    flex-direction: column;
+
+  }
+
+
+  .cabin-scene {
+    gap: 20px;
+  }
+
+
+  .cabin-stage {
+    border-radius: 10px;
+  }
+
+
+  .cabin-terminal {
+
+    padding: 1%;
+
+    gap: 2%;
+
+  }
+
+
+  .cabin-terminal-status,
+  .cabin-terminal-subtitle {
+
+    display: none;
+
+  }
+
+
+  .cabin-access-button {
+
+    width: 100%;
+
+  }
+
+
+  .cabin-return-bar span {
+
+    display: none;
+
+  }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cabin-scene,
+  .cabin-terminal-enter,
+  .star,
+  .ship-drift,
+  .glow-ready,
+  .blink,
+  .nova-dot,
+  .snowflake {
+
+    animation: none;
+
+  }
+
+}

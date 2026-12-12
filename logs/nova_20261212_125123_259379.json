@@ -1,0 +1,1683 @@
+{
+  "question": "Compare the fastest and energy-efficient repair strategies and recommend the most suitable one.",
+  "response": {
+    "intent": "compare_strategies",
+    "message": "Both the fastest (preview p1) and energy-efficient (preview p2) repair strategies successfully restore station modules and meet the deadline. The fastest plan completes repairs in 190 minutes, consuming 150 energy units and 320 oxygen units. The energy-efficient plan takes longer (215 minutes) but saves 17 energy units, at the cost of consuming 50 additional units of oxygen due to the longer repair duration. Given the station's ample initial oxygen reserves, the fastest plan (p1) is recommended to maximize the safety margin for the return journey.",
+    "warnings": [
+      "Both plans consume all required repair parts.",
+      "Communication repair is omitted in both strategies to ensure feasibility."
+    ],
+    "recommended_commands": [
+      {
+        "bot_id": "scout",
+        "action_id": "scan"
+      },
+      {
+        "bot_id": "spark",
+        "action_id": "power_fix"
+      },
+      {
+        "bot_id": "patch",
+        "action_id": "life_fast"
+      },
+      {
+        "bot_id": "spark",
+        "action_id": "attitude_fix"
+      },
+      {
+        "bot_id": "scout",
+        "action_id": "calibrate"
+      },
+      {
+        "bot_id": "patch",
+        "action_id": "dock_fix"
+      },
+      {
+        "bot_id": "scout",
+        "action_id": "verify"
+      }
+    ],
+    "requires_user_approval": true,
+    "projected_return_ready": true,
+    "plan_preview": {
+      "valid": true,
+      "status": "feasible",
+      "commands": [
+        {
+          "bot_id": "scout",
+          "action_id": "scan"
+        },
+        {
+          "bot_id": "spark",
+          "action_id": "power_fix"
+        },
+        {
+          "bot_id": "patch",
+          "action_id": "life_fast"
+        },
+        {
+          "bot_id": "spark",
+          "action_id": "attitude_fix"
+        },
+        {
+          "bot_id": "scout",
+          "action_id": "calibrate"
+        },
+        {
+          "bot_id": "patch",
+          "action_id": "dock_fix"
+        },
+        {
+          "bot_id": "scout",
+          "action_id": "verify"
+        }
+      ],
+      "timing": {
+        "repair_duration_minutes": 190,
+        "projected_elapsed_minutes": 190,
+        "remaining_repair_minutes": 170,
+        "return_duration_minutes": 120,
+        "total_mission_duration": 310,
+        "projected_departure_utc": "2026-12-25T01:10:00+00:00",
+        "projected_arrival_utc": "2026-12-25T03:10:00+00:00",
+        "arrival_deadline_utc": "2026-12-25T06:00:00+00:00",
+        "deadline_met": true
+      },
+      "remaining_energy": 70,
+      "remaining_oxygen": 190,
+      "remaining_battery": {
+        "spark": 15,
+        "patch": 27,
+        "scout": 17
+      },
+      "module_status": {
+        "power": "nominal",
+        "life": "nominal",
+        "attitude": "nominal",
+        "dock": "nominal",
+        "comms": "degraded",
+        "hab": "nominal"
+      },
+      "completed_action_ids": [
+        "scan",
+        "power_fix",
+        "life_fast",
+        "attitude_fix",
+        "calibrate",
+        "dock_fix",
+        "verify"
+      ],
+      "projected_return_ready": true,
+      "readiness": {
+        "ready": true,
+        "mission_complete": false,
+        "checks": [
+          {
+            "id": "capsule_ready",
+            "ok": true,
+            "detail": "ready"
+          },
+          {
+            "id": "not_departed",
+            "ok": true,
+            "detail": "on_station"
+          },
+          {
+            "id": "modules_nominal",
+            "ok": true,
+            "missing": []
+          },
+          {
+            "id": "required_actions_done",
+            "ok": true,
+            "missing": []
+          },
+          {
+            "id": "crew_safe",
+            "ok": true,
+            "missing": []
+          },
+          {
+            "id": "energy_reserve",
+            "ok": true,
+            "detail": {
+              "have": 70,
+              "need": 30
+            }
+          },
+          {
+            "id": "oxygen_reserve",
+            "ok": true,
+            "detail": {
+              "have": 190,
+              "need": 60
+            }
+          },
+          {
+            "id": "time_window",
+            "ok": true,
+            "detail": {
+              "elapsed_min": 190,
+              "arrival_if_depart_now_min": 310
+            }
+          }
+        ],
+        "failed_checks": [],
+        "violations": [],
+        "elapsed_min": 190,
+        "sim_time": "2026-12-25T01:10:00Z",
+        "arrival_time_if_depart_now": "2026-12-25T03:10:00Z"
+      },
+      "steps": [
+        {
+          "index": 0,
+          "cmd": {
+            "bot_id": "scout",
+            "action_id": "scan"
+          },
+          "ok": true,
+          "violations": [],
+          "applied": {
+            "action_id": "scan",
+            "bot_id": "scout",
+            "duration_min": 15,
+            "energy_used": 8,
+            "battery_used": 8,
+            "oxygen_used": 30,
+            "oxygen_rate_per_min": 2,
+            "elapsed_min": 15,
+            "module_updates": {}
+          }
+        },
+        {
+          "index": 1,
+          "cmd": {
+            "bot_id": "spark",
+            "action_id": "power_fix"
+          },
+          "ok": true,
+          "violations": [],
+          "applied": {
+            "action_id": "power_fix",
+            "bot_id": "spark",
+            "duration_min": 35,
+            "energy_used": 25,
+            "battery_used": 20,
+            "oxygen_used": 70,
+            "oxygen_rate_per_min": 2,
+            "elapsed_min": 50,
+            "module_updates": {
+              "power": "nominal"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "cmd": {
+            "bot_id": "patch",
+            "action_id": "life_fast"
+          },
+          "ok": true,
+          "violations": [],
+          "applied": {
+            "action_id": "life_fast",
+            "bot_id": "patch",
+            "duration_min": 30,
+            "energy_used": 35,
+            "battery_used": 18,
+            "oxygen_used": 60,
+            "oxygen_rate_per_min": 2,
+            "elapsed_min": 80,
+            "module_updates": {
+              "life": "nominal"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "cmd": {
+            "bot_id": "spark",
+            "action_id": "attitude_fix"
+          },
+          "ok": true,
+          "violations": [],
+          "applied": {
+            "action_id": "attitude_fix",
+            "bot_id": "spark",
+            "duration_min": 45,
+            "energy_used": 40,
+            "battery_used": 25,
+            "oxygen_used": 45,
+            "oxygen_rate_per_min": 1,
+            "elapsed_min": 125,
+            "module_updates": {}
+          }
+        },
+        {
+          "index": 4,
+          "cmd": {
+            "bot_id": "scout",
+            "action_id": "calibrate"
+          },
+          "ok": true,
+          "violations": [],
+          "applied": {
+            "action_id": "calibrate",
+            "bot_id": "scout",
+            "duration_min": 25,
+            "energy_used": 18,
+            "battery_used": 15,
+            "oxygen_used": 25,
+            "oxygen_rate_per_min": 1,
+            "elapsed_min": 150,
+            "module_updates": {
+              "attitude": "nominal"
+            }
+          }
+        },
+        {
+          "index": 5,
+          "cmd": {
+            "bot_id": "patch",
+            "action_id": "dock_fix"
+          },
+          "ok": true,
+          "violations": [],
+          "applied": {
+            "action_id": "dock_fix",
+            "bot_id": "patch",
+            "duration_min": 25,
+            "energy_used": 16,
+            "battery_used": 15,
+            "oxygen_used": 25,
+            "oxygen_rate_per_min": 1,
+            "elapsed_min": 175,
+            "module_updates": {
+              "dock": "nominal"
+            }
+          }
+        },
+        {
+          "index": 6,
+          "cmd": {
+            "bot_id": "scout",
+            "action_id": "verify"
+          },
+          "ok": true,
+          "violations": [],
+          "applied": {
+            "action_id": "verify",
+            "bot_id": "scout",
+            "duration_min": 15,
+            "energy_used": 8,
+            "battery_used": 10,
+            "oxygen_used": 15,
+            "oxygen_rate_per_min": 1,
+            "elapsed_min": 190,
+            "module_updates": {}
+          }
+        }
+      ],
+      "remaining_inventory": {
+        "parts": [
+          {
+            "id": "part_fuse",
+            "name": "Güç sigortası",
+            "quantity": 0
+          },
+          {
+            "id": "part_filter",
+            "name": "CO₂ filtresi",
+            "quantity": 0
+          },
+          {
+            "id": "part_seal",
+            "name": "Valf contası",
+            "quantity": 0
+          },
+          {
+            "id": "part_board",
+            "name": "Kontrol kartı",
+            "quantity": 0
+          },
+          {
+            "id": "part_cable",
+            "name": "Veri kablosu",
+            "quantity": 1
+          }
+        ]
+      },
+      "violations": [],
+      "objective": "fastest",
+      "repair_comms": false,
+      "search_stats": {
+        "nodes_explored": 110,
+        "feasible_plans_found": 17
+      },
+      "resources_consumed": {
+        "part_fuse": 1,
+        "part_filter": 1,
+        "part_seal": 1,
+        "part_board": 1
+      },
+      "preview_id": "p1"
+    },
+    "available_previews": [
+      {
+        "valid": true,
+        "status": "feasible",
+        "commands": [
+          {
+            "bot_id": "scout",
+            "action_id": "scan"
+          },
+          {
+            "bot_id": "spark",
+            "action_id": "power_fix"
+          },
+          {
+            "bot_id": "patch",
+            "action_id": "life_fast"
+          },
+          {
+            "bot_id": "spark",
+            "action_id": "attitude_fix"
+          },
+          {
+            "bot_id": "scout",
+            "action_id": "calibrate"
+          },
+          {
+            "bot_id": "patch",
+            "action_id": "dock_fix"
+          },
+          {
+            "bot_id": "scout",
+            "action_id": "verify"
+          }
+        ],
+        "timing": {
+          "repair_duration_minutes": 190,
+          "projected_elapsed_minutes": 190,
+          "remaining_repair_minutes": 170,
+          "return_duration_minutes": 120,
+          "total_mission_duration": 310,
+          "projected_departure_utc": "2026-12-25T01:10:00+00:00",
+          "projected_arrival_utc": "2026-12-25T03:10:00+00:00",
+          "arrival_deadline_utc": "2026-12-25T06:00:00+00:00",
+          "deadline_met": true
+        },
+        "remaining_energy": 70,
+        "remaining_oxygen": 190,
+        "remaining_battery": {
+          "spark": 15,
+          "patch": 27,
+          "scout": 17
+        },
+        "module_status": {
+          "power": "nominal",
+          "life": "nominal",
+          "attitude": "nominal",
+          "dock": "nominal",
+          "comms": "degraded",
+          "hab": "nominal"
+        },
+        "completed_action_ids": [
+          "scan",
+          "power_fix",
+          "life_fast",
+          "attitude_fix",
+          "calibrate",
+          "dock_fix",
+          "verify"
+        ],
+        "projected_return_ready": true,
+        "readiness": {
+          "ready": true,
+          "mission_complete": false,
+          "checks": [
+            {
+              "id": "capsule_ready",
+              "ok": true,
+              "detail": "ready"
+            },
+            {
+              "id": "not_departed",
+              "ok": true,
+              "detail": "on_station"
+            },
+            {
+              "id": "modules_nominal",
+              "ok": true,
+              "missing": []
+            },
+            {
+              "id": "required_actions_done",
+              "ok": true,
+              "missing": []
+            },
+            {
+              "id": "crew_safe",
+              "ok": true,
+              "missing": []
+            },
+            {
+              "id": "energy_reserve",
+              "ok": true,
+              "detail": {
+                "have": 70,
+                "need": 30
+              }
+            },
+            {
+              "id": "oxygen_reserve",
+              "ok": true,
+              "detail": {
+                "have": 190,
+                "need": 60
+              }
+            },
+            {
+              "id": "time_window",
+              "ok": true,
+              "detail": {
+                "elapsed_min": 190,
+                "arrival_if_depart_now_min": 310
+              }
+            }
+          ],
+          "failed_checks": [],
+          "violations": [],
+          "elapsed_min": 190,
+          "sim_time": "2026-12-25T01:10:00Z",
+          "arrival_time_if_depart_now": "2026-12-25T03:10:00Z"
+        },
+        "steps": [
+          {
+            "index": 0,
+            "cmd": {
+              "bot_id": "scout",
+              "action_id": "scan"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "scan",
+              "bot_id": "scout",
+              "duration_min": 15,
+              "energy_used": 8,
+              "battery_used": 8,
+              "oxygen_used": 30,
+              "oxygen_rate_per_min": 2,
+              "elapsed_min": 15,
+              "module_updates": {}
+            }
+          },
+          {
+            "index": 1,
+            "cmd": {
+              "bot_id": "spark",
+              "action_id": "power_fix"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "power_fix",
+              "bot_id": "spark",
+              "duration_min": 35,
+              "energy_used": 25,
+              "battery_used": 20,
+              "oxygen_used": 70,
+              "oxygen_rate_per_min": 2,
+              "elapsed_min": 50,
+              "module_updates": {
+                "power": "nominal"
+              }
+            }
+          },
+          {
+            "index": 2,
+            "cmd": {
+              "bot_id": "patch",
+              "action_id": "life_fast"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "life_fast",
+              "bot_id": "patch",
+              "duration_min": 30,
+              "energy_used": 35,
+              "battery_used": 18,
+              "oxygen_used": 60,
+              "oxygen_rate_per_min": 2,
+              "elapsed_min": 80,
+              "module_updates": {
+                "life": "nominal"
+              }
+            }
+          },
+          {
+            "index": 3,
+            "cmd": {
+              "bot_id": "spark",
+              "action_id": "attitude_fix"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "attitude_fix",
+              "bot_id": "spark",
+              "duration_min": 45,
+              "energy_used": 40,
+              "battery_used": 25,
+              "oxygen_used": 45,
+              "oxygen_rate_per_min": 1,
+              "elapsed_min": 125,
+              "module_updates": {}
+            }
+          },
+          {
+            "index": 4,
+            "cmd": {
+              "bot_id": "scout",
+              "action_id": "calibrate"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "calibrate",
+              "bot_id": "scout",
+              "duration_min": 25,
+              "energy_used": 18,
+              "battery_used": 15,
+              "oxygen_used": 25,
+              "oxygen_rate_per_min": 1,
+              "elapsed_min": 150,
+              "module_updates": {
+                "attitude": "nominal"
+              }
+            }
+          },
+          {
+            "index": 5,
+            "cmd": {
+              "bot_id": "patch",
+              "action_id": "dock_fix"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "dock_fix",
+              "bot_id": "patch",
+              "duration_min": 25,
+              "energy_used": 16,
+              "battery_used": 15,
+              "oxygen_used": 25,
+              "oxygen_rate_per_min": 1,
+              "elapsed_min": 175,
+              "module_updates": {
+                "dock": "nominal"
+              }
+            }
+          },
+          {
+            "index": 6,
+            "cmd": {
+              "bot_id": "scout",
+              "action_id": "verify"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "verify",
+              "bot_id": "scout",
+              "duration_min": 15,
+              "energy_used": 8,
+              "battery_used": 10,
+              "oxygen_used": 15,
+              "oxygen_rate_per_min": 1,
+              "elapsed_min": 190,
+              "module_updates": {}
+            }
+          }
+        ],
+        "remaining_inventory": {
+          "parts": [
+            {
+              "id": "part_fuse",
+              "name": "Güç sigortası",
+              "quantity": 0
+            },
+            {
+              "id": "part_filter",
+              "name": "CO₂ filtresi",
+              "quantity": 0
+            },
+            {
+              "id": "part_seal",
+              "name": "Valf contası",
+              "quantity": 0
+            },
+            {
+              "id": "part_board",
+              "name": "Kontrol kartı",
+              "quantity": 0
+            },
+            {
+              "id": "part_cable",
+              "name": "Veri kablosu",
+              "quantity": 1
+            }
+          ]
+        },
+        "violations": [],
+        "objective": "fastest",
+        "repair_comms": false,
+        "search_stats": {
+          "nodes_explored": 110,
+          "feasible_plans_found": 17
+        },
+        "resources_consumed": {
+          "part_fuse": 1,
+          "part_filter": 1,
+          "part_seal": 1,
+          "part_board": 1
+        },
+        "preview_id": "p1"
+      },
+      {
+        "valid": true,
+        "status": "feasible",
+        "commands": [
+          {
+            "bot_id": "scout",
+            "action_id": "scan"
+          },
+          {
+            "bot_id": "spark",
+            "action_id": "power_fix"
+          },
+          {
+            "bot_id": "patch",
+            "action_id": "life_eco"
+          },
+          {
+            "bot_id": "spark",
+            "action_id": "attitude_fix"
+          },
+          {
+            "bot_id": "scout",
+            "action_id": "calibrate"
+          },
+          {
+            "bot_id": "patch",
+            "action_id": "dock_fix"
+          },
+          {
+            "bot_id": "scout",
+            "action_id": "verify"
+          }
+        ],
+        "timing": {
+          "repair_duration_minutes": 215,
+          "projected_elapsed_minutes": 215,
+          "remaining_repair_minutes": 145,
+          "return_duration_minutes": 120,
+          "total_mission_duration": 335,
+          "projected_departure_utc": "2026-12-25T01:35:00+00:00",
+          "projected_arrival_utc": "2026-12-25T03:35:00+00:00",
+          "arrival_deadline_utc": "2026-12-25T06:00:00+00:00",
+          "deadline_met": true
+        },
+        "remaining_energy": 87,
+        "remaining_oxygen": 140,
+        "remaining_battery": {
+          "spark": 15,
+          "patch": 20,
+          "scout": 17
+        },
+        "module_status": {
+          "power": "nominal",
+          "life": "nominal",
+          "attitude": "nominal",
+          "dock": "nominal",
+          "comms": "degraded",
+          "hab": "nominal"
+        },
+        "completed_action_ids": [
+          "scan",
+          "power_fix",
+          "life_eco",
+          "attitude_fix",
+          "calibrate",
+          "dock_fix",
+          "verify"
+        ],
+        "projected_return_ready": true,
+        "readiness": {
+          "ready": true,
+          "mission_complete": false,
+          "checks": [
+            {
+              "id": "capsule_ready",
+              "ok": true,
+              "detail": "ready"
+            },
+            {
+              "id": "not_departed",
+              "ok": true,
+              "detail": "on_station"
+            },
+            {
+              "id": "modules_nominal",
+              "ok": true,
+              "missing": []
+            },
+            {
+              "id": "required_actions_done",
+              "ok": true,
+              "missing": []
+            },
+            {
+              "id": "crew_safe",
+              "ok": true,
+              "missing": []
+            },
+            {
+              "id": "energy_reserve",
+              "ok": true,
+              "detail": {
+                "have": 87,
+                "need": 30
+              }
+            },
+            {
+              "id": "oxygen_reserve",
+              "ok": true,
+              "detail": {
+                "have": 140,
+                "need": 60
+              }
+            },
+            {
+              "id": "time_window",
+              "ok": true,
+              "detail": {
+                "elapsed_min": 215,
+                "arrival_if_depart_now_min": 335
+              }
+            }
+          ],
+          "failed_checks": [],
+          "violations": [],
+          "elapsed_min": 215,
+          "sim_time": "2026-12-25T01:35:00Z",
+          "arrival_time_if_depart_now": "2026-12-25T03:35:00Z"
+        },
+        "steps": [
+          {
+            "index": 0,
+            "cmd": {
+              "bot_id": "scout",
+              "action_id": "scan"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "scan",
+              "bot_id": "scout",
+              "duration_min": 15,
+              "energy_used": 8,
+              "battery_used": 8,
+              "oxygen_used": 30,
+              "oxygen_rate_per_min": 2,
+              "elapsed_min": 15,
+              "module_updates": {}
+            }
+          },
+          {
+            "index": 1,
+            "cmd": {
+              "bot_id": "spark",
+              "action_id": "power_fix"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "power_fix",
+              "bot_id": "spark",
+              "duration_min": 35,
+              "energy_used": 25,
+              "battery_used": 20,
+              "oxygen_used": 70,
+              "oxygen_rate_per_min": 2,
+              "elapsed_min": 50,
+              "module_updates": {
+                "power": "nominal"
+              }
+            }
+          },
+          {
+            "index": 2,
+            "cmd": {
+              "bot_id": "patch",
+              "action_id": "life_eco"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "life_eco",
+              "bot_id": "patch",
+              "duration_min": 55,
+              "energy_used": 18,
+              "battery_used": 25,
+              "oxygen_used": 110,
+              "oxygen_rate_per_min": 2,
+              "elapsed_min": 105,
+              "module_updates": {
+                "life": "nominal"
+              }
+            }
+          },
+          {
+            "index": 3,
+            "cmd": {
+              "bot_id": "spark",
+              "action_id": "attitude_fix"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "attitude_fix",
+              "bot_id": "spark",
+              "duration_min": 45,
+              "energy_used": 40,
+              "battery_used": 25,
+              "oxygen_used": 45,
+              "oxygen_rate_per_min": 1,
+              "elapsed_min": 150,
+              "module_updates": {}
+            }
+          },
+          {
+            "index": 4,
+            "cmd": {
+              "bot_id": "scout",
+              "action_id": "calibrate"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "calibrate",
+              "bot_id": "scout",
+              "duration_min": 25,
+              "energy_used": 18,
+              "battery_used": 15,
+              "oxygen_used": 25,
+              "oxygen_rate_per_min": 1,
+              "elapsed_min": 175,
+              "module_updates": {
+                "attitude": "nominal"
+              }
+            }
+          },
+          {
+            "index": 5,
+            "cmd": {
+              "bot_id": "patch",
+              "action_id": "dock_fix"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "dock_fix",
+              "bot_id": "patch",
+              "duration_min": 25,
+              "energy_used": 16,
+              "battery_used": 15,
+              "oxygen_used": 25,
+              "oxygen_rate_per_min": 1,
+              "elapsed_min": 200,
+              "module_updates": {
+                "dock": "nominal"
+              }
+            }
+          },
+          {
+            "index": 6,
+            "cmd": {
+              "bot_id": "scout",
+              "action_id": "verify"
+            },
+            "ok": true,
+            "violations": [],
+            "applied": {
+              "action_id": "verify",
+              "bot_id": "scout",
+              "duration_min": 15,
+              "energy_used": 8,
+              "battery_used": 10,
+              "oxygen_used": 15,
+              "oxygen_rate_per_min": 1,
+              "elapsed_min": 215,
+              "module_updates": {}
+            }
+          }
+        ],
+        "remaining_inventory": {
+          "parts": [
+            {
+              "id": "part_fuse",
+              "name": "Güç sigortası",
+              "quantity": 0
+            },
+            {
+              "id": "part_filter",
+              "name": "CO₂ filtresi",
+              "quantity": 0
+            },
+            {
+              "id": "part_seal",
+              "name": "Valf contası",
+              "quantity": 0
+            },
+            {
+              "id": "part_board",
+              "name": "Kontrol kartı",
+              "quantity": 0
+            },
+            {
+              "id": "part_cable",
+              "name": "Veri kablosu",
+              "quantity": 1
+            }
+          ]
+        },
+        "violations": [],
+        "objective": "energy_efficient",
+        "repair_comms": false,
+        "search_stats": {
+          "nodes_explored": 110,
+          "feasible_plans_found": 17
+        },
+        "resources_consumed": {
+          "part_fuse": 1,
+          "part_filter": 1,
+          "part_seal": 1,
+          "part_board": 1
+        },
+        "preview_id": "p2"
+      }
+    ],
+    "current_return_ready": false,
+    "planning_attempts_used": 2,
+    "max_planning_attempts": 3,
+    "mode": "live",
+    "source": "llm",
+    "tool_trace": [
+      {
+        "tool": "optimize_plan",
+        "arguments": {
+          "repair_comms": false,
+          "objective": "fastest"
+        },
+        "result": {
+          "valid": true,
+          "status": "feasible",
+          "commands": [
+            {
+              "bot_id": "scout",
+              "action_id": "scan"
+            },
+            {
+              "bot_id": "spark",
+              "action_id": "power_fix"
+            },
+            {
+              "bot_id": "patch",
+              "action_id": "life_fast"
+            },
+            {
+              "bot_id": "spark",
+              "action_id": "attitude_fix"
+            },
+            {
+              "bot_id": "scout",
+              "action_id": "calibrate"
+            },
+            {
+              "bot_id": "patch",
+              "action_id": "dock_fix"
+            },
+            {
+              "bot_id": "scout",
+              "action_id": "verify"
+            }
+          ],
+          "timing": {
+            "repair_duration_minutes": 190,
+            "projected_elapsed_minutes": 190,
+            "remaining_repair_minutes": 170,
+            "return_duration_minutes": 120,
+            "total_mission_duration": 310,
+            "projected_departure_utc": "2026-12-25T01:10:00+00:00",
+            "projected_arrival_utc": "2026-12-25T03:10:00+00:00",
+            "arrival_deadline_utc": "2026-12-25T06:00:00+00:00",
+            "deadline_met": true
+          },
+          "remaining_energy": 70,
+          "remaining_oxygen": 190,
+          "remaining_battery": {
+            "spark": 15,
+            "patch": 27,
+            "scout": 17
+          },
+          "module_status": {
+            "power": "nominal",
+            "life": "nominal",
+            "attitude": "nominal",
+            "dock": "nominal",
+            "comms": "degraded",
+            "hab": "nominal"
+          },
+          "completed_action_ids": [
+            "scan",
+            "power_fix",
+            "life_fast",
+            "attitude_fix",
+            "calibrate",
+            "dock_fix",
+            "verify"
+          ],
+          "projected_return_ready": true,
+          "readiness": {
+            "ready": true,
+            "mission_complete": false,
+            "checks": [
+              {
+                "id": "capsule_ready",
+                "ok": true,
+                "detail": "ready"
+              },
+              {
+                "id": "not_departed",
+                "ok": true,
+                "detail": "on_station"
+              },
+              {
+                "id": "modules_nominal",
+                "ok": true,
+                "missing": []
+              },
+              {
+                "id": "required_actions_done",
+                "ok": true,
+                "missing": []
+              },
+              {
+                "id": "crew_safe",
+                "ok": true,
+                "missing": []
+              },
+              {
+                "id": "energy_reserve",
+                "ok": true,
+                "detail": {
+                  "have": 70,
+                  "need": 30
+                }
+              },
+              {
+                "id": "oxygen_reserve",
+                "ok": true,
+                "detail": {
+                  "have": 190,
+                  "need": 60
+                }
+              },
+              {
+                "id": "time_window",
+                "ok": true,
+                "detail": {
+                  "elapsed_min": 190,
+                  "arrival_if_depart_now_min": 310
+                }
+              }
+            ],
+            "failed_checks": [],
+            "violations": [],
+            "elapsed_min": 190,
+            "sim_time": "2026-12-25T01:10:00Z",
+            "arrival_time_if_depart_now": "2026-12-25T03:10:00Z"
+          },
+          "steps": [
+            {
+              "index": 0,
+              "cmd": {
+                "bot_id": "scout",
+                "action_id": "scan"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "scan",
+                "bot_id": "scout",
+                "duration_min": 15,
+                "energy_used": 8,
+                "battery_used": 8,
+                "oxygen_used": 30,
+                "oxygen_rate_per_min": 2,
+                "elapsed_min": 15,
+                "module_updates": {}
+              }
+            },
+            {
+              "index": 1,
+              "cmd": {
+                "bot_id": "spark",
+                "action_id": "power_fix"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "power_fix",
+                "bot_id": "spark",
+                "duration_min": 35,
+                "energy_used": 25,
+                "battery_used": 20,
+                "oxygen_used": 70,
+                "oxygen_rate_per_min": 2,
+                "elapsed_min": 50,
+                "module_updates": {
+                  "power": "nominal"
+                }
+              }
+            },
+            {
+              "index": 2,
+              "cmd": {
+                "bot_id": "patch",
+                "action_id": "life_fast"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "life_fast",
+                "bot_id": "patch",
+                "duration_min": 30,
+                "energy_used": 35,
+                "battery_used": 18,
+                "oxygen_used": 60,
+                "oxygen_rate_per_min": 2,
+                "elapsed_min": 80,
+                "module_updates": {
+                  "life": "nominal"
+                }
+              }
+            },
+            {
+              "index": 3,
+              "cmd": {
+                "bot_id": "spark",
+                "action_id": "attitude_fix"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "attitude_fix",
+                "bot_id": "spark",
+                "duration_min": 45,
+                "energy_used": 40,
+                "battery_used": 25,
+                "oxygen_used": 45,
+                "oxygen_rate_per_min": 1,
+                "elapsed_min": 125,
+                "module_updates": {}
+              }
+            },
+            {
+              "index": 4,
+              "cmd": {
+                "bot_id": "scout",
+                "action_id": "calibrate"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "calibrate",
+                "bot_id": "scout",
+                "duration_min": 25,
+                "energy_used": 18,
+                "battery_used": 15,
+                "oxygen_used": 25,
+                "oxygen_rate_per_min": 1,
+                "elapsed_min": 150,
+                "module_updates": {
+                  "attitude": "nominal"
+                }
+              }
+            },
+            {
+              "index": 5,
+              "cmd": {
+                "bot_id": "patch",
+                "action_id": "dock_fix"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "dock_fix",
+                "bot_id": "patch",
+                "duration_min": 25,
+                "energy_used": 16,
+                "battery_used": 15,
+                "oxygen_used": 25,
+                "oxygen_rate_per_min": 1,
+                "elapsed_min": 175,
+                "module_updates": {
+                  "dock": "nominal"
+                }
+              }
+            },
+            {
+              "index": 6,
+              "cmd": {
+                "bot_id": "scout",
+                "action_id": "verify"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "verify",
+                "bot_id": "scout",
+                "duration_min": 15,
+                "energy_used": 8,
+                "battery_used": 10,
+                "oxygen_used": 15,
+                "oxygen_rate_per_min": 1,
+                "elapsed_min": 190,
+                "module_updates": {}
+              }
+            }
+          ],
+          "remaining_inventory": {
+            "parts": [
+              {
+                "id": "part_fuse",
+                "name": "Güç sigortası",
+                "quantity": 0
+              },
+              {
+                "id": "part_filter",
+                "name": "CO₂ filtresi",
+                "quantity": 0
+              },
+              {
+                "id": "part_seal",
+                "name": "Valf contası",
+                "quantity": 0
+              },
+              {
+                "id": "part_board",
+                "name": "Kontrol kartı",
+                "quantity": 0
+              },
+              {
+                "id": "part_cable",
+                "name": "Veri kablosu",
+                "quantity": 1
+              }
+            ]
+          },
+          "violations": [],
+          "objective": "fastest",
+          "repair_comms": false,
+          "search_stats": {
+            "nodes_explored": 110,
+            "feasible_plans_found": 17
+          },
+          "resources_consumed": {
+            "part_fuse": 1,
+            "part_filter": 1,
+            "part_seal": 1,
+            "part_board": 1
+          },
+          "preview_id": "p1",
+          "planning_attempts_used": 1
+        }
+      },
+      {
+        "tool": "optimize_plan",
+        "arguments": {
+          "objective": "energy_efficient",
+          "repair_comms": false
+        },
+        "result": {
+          "valid": true,
+          "status": "feasible",
+          "commands": [
+            {
+              "bot_id": "scout",
+              "action_id": "scan"
+            },
+            {
+              "bot_id": "spark",
+              "action_id": "power_fix"
+            },
+            {
+              "bot_id": "patch",
+              "action_id": "life_eco"
+            },
+            {
+              "bot_id": "spark",
+              "action_id": "attitude_fix"
+            },
+            {
+              "bot_id": "scout",
+              "action_id": "calibrate"
+            },
+            {
+              "bot_id": "patch",
+              "action_id": "dock_fix"
+            },
+            {
+              "bot_id": "scout",
+              "action_id": "verify"
+            }
+          ],
+          "timing": {
+            "repair_duration_minutes": 215,
+            "projected_elapsed_minutes": 215,
+            "remaining_repair_minutes": 145,
+            "return_duration_minutes": 120,
+            "total_mission_duration": 335,
+            "projected_departure_utc": "2026-12-25T01:35:00+00:00",
+            "projected_arrival_utc": "2026-12-25T03:35:00+00:00",
+            "arrival_deadline_utc": "2026-12-25T06:00:00+00:00",
+            "deadline_met": true
+          },
+          "remaining_energy": 87,
+          "remaining_oxygen": 140,
+          "remaining_battery": {
+            "spark": 15,
+            "patch": 20,
+            "scout": 17
+          },
+          "module_status": {
+            "power": "nominal",
+            "life": "nominal",
+            "attitude": "nominal",
+            "dock": "nominal",
+            "comms": "degraded",
+            "hab": "nominal"
+          },
+          "completed_action_ids": [
+            "scan",
+            "power_fix",
+            "life_eco",
+            "attitude_fix",
+            "calibrate",
+            "dock_fix",
+            "verify"
+          ],
+          "projected_return_ready": true,
+          "readiness": {
+            "ready": true,
+            "mission_complete": false,
+            "checks": [
+              {
+                "id": "capsule_ready",
+                "ok": true,
+                "detail": "ready"
+              },
+              {
+                "id": "not_departed",
+                "ok": true,
+                "detail": "on_station"
+              },
+              {
+                "id": "modules_nominal",
+                "ok": true,
+                "missing": []
+              },
+              {
+                "id": "required_actions_done",
+                "ok": true,
+                "missing": []
+              },
+              {
+                "id": "crew_safe",
+                "ok": true,
+                "missing": []
+              },
+              {
+                "id": "energy_reserve",
+                "ok": true,
+                "detail": {
+                  "have": 87,
+                  "need": 30
+                }
+              },
+              {
+                "id": "oxygen_reserve",
+                "ok": true,
+                "detail": {
+                  "have": 140,
+                  "need": 60
+                }
+              },
+              {
+                "id": "time_window",
+                "ok": true,
+                "detail": {
+                  "elapsed_min": 215,
+                  "arrival_if_depart_now_min": 335
+                }
+              }
+            ],
+            "failed_checks": [],
+            "violations": [],
+            "elapsed_min": 215,
+            "sim_time": "2026-12-25T01:35:00Z",
+            "arrival_time_if_depart_now": "2026-12-25T03:35:00Z"
+          },
+          "steps": [
+            {
+              "index": 0,
+              "cmd": {
+                "bot_id": "scout",
+                "action_id": "scan"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "scan",
+                "bot_id": "scout",
+                "duration_min": 15,
+                "energy_used": 8,
+                "battery_used": 8,
+                "oxygen_used": 30,
+                "oxygen_rate_per_min": 2,
+                "elapsed_min": 15,
+                "module_updates": {}
+              }
+            },
+            {
+              "index": 1,
+              "cmd": {
+                "bot_id": "spark",
+                "action_id": "power_fix"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "power_fix",
+                "bot_id": "spark",
+                "duration_min": 35,
+                "energy_used": 25,
+                "battery_used": 20,
+                "oxygen_used": 70,
+                "oxygen_rate_per_min": 2,
+                "elapsed_min": 50,
+                "module_updates": {
+                  "power": "nominal"
+                }
+              }
+            },
+            {
+              "index": 2,
+              "cmd": {
+                "bot_id": "patch",
+                "action_id": "life_eco"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "life_eco",
+                "bot_id": "patch",
+                "duration_min": 55,
+                "energy_used": 18,
+                "battery_used": 25,
+                "oxygen_used": 110,
+                "oxygen_rate_per_min": 2,
+                "elapsed_min": 105,
+                "module_updates": {
+                  "life": "nominal"
+                }
+              }
+            },
+            {
+              "index": 3,
+              "cmd": {
+                "bot_id": "spark",
+                "action_id": "attitude_fix"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "attitude_fix",
+                "bot_id": "spark",
+                "duration_min": 45,
+                "energy_used": 40,
+                "battery_used": 25,
+                "oxygen_used": 45,
+                "oxygen_rate_per_min": 1,
+                "elapsed_min": 150,
+                "module_updates": {}
+              }
+            },
+            {
+              "index": 4,
+              "cmd": {
+                "bot_id": "scout",
+                "action_id": "calibrate"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "calibrate",
+                "bot_id": "scout",
+                "duration_min": 25,
+                "energy_used": 18,
+                "battery_used": 15,
+                "oxygen_used": 25,
+                "oxygen_rate_per_min": 1,
+                "elapsed_min": 175,
+                "module_updates": {
+                  "attitude": "nominal"
+                }
+              }
+            },
+            {
+              "index": 5,
+              "cmd": {
+                "bot_id": "patch",
+                "action_id": "dock_fix"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "dock_fix",
+                "bot_id": "patch",
+                "duration_min": 25,
+                "energy_used": 16,
+                "battery_used": 15,
+                "oxygen_used": 25,
+                "oxygen_rate_per_min": 1,
+                "elapsed_min": 200,
+                "module_updates": {
+                  "dock": "nominal"
+                }
+              }
+            },
+            {
+              "index": 6,
+              "cmd": {
+                "bot_id": "scout",
+                "action_id": "verify"
+              },
+              "ok": true,
+              "violations": [],
+              "applied": {
+                "action_id": "verify",
+                "bot_id": "scout",
+                "duration_min": 15,
+                "energy_used": 8,
+                "battery_used": 10,
+                "oxygen_used": 15,
+                "oxygen_rate_per_min": 1,
+                "elapsed_min": 215,
+                "module_updates": {}
+              }
+            }
+          ],
+          "remaining_inventory": {
+            "parts": [
+              {
+                "id": "part_fuse",
+                "name": "Güç sigortası",
+                "quantity": 0
+              },
+              {
+                "id": "part_filter",
+                "name": "CO₂ filtresi",
+                "quantity": 0
+              },
+              {
+                "id": "part_seal",
+                "name": "Valf contası",
+                "quantity": 0
+              },
+              {
+                "id": "part_board",
+                "name": "Kontrol kartı",
+                "quantity": 0
+              },
+              {
+                "id": "part_cable",
+                "name": "Veri kablosu",
+                "quantity": 1
+              }
+            ]
+          },
+          "violations": [],
+          "objective": "energy_efficient",
+          "repair_comms": false,
+          "search_stats": {
+            "nodes_explored": 110,
+            "feasible_plans_found": 17
+          },
+          "resources_consumed": {
+            "part_fuse": 1,
+            "part_filter": 1,
+            "part_seal": 1,
+            "part_board": 1
+          },
+          "preview_id": "p2",
+          "planning_attempts_used": 2
+        }
+      }
+    ]
+  }
+}

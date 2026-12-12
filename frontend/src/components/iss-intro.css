@@ -1,0 +1,305 @@
+
+/* ==========================================
+   ISS MAIN CONTROL ROOM
+========================================== */
+
+.iss-intro {
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  padding: 14px clamp(12px, 3vw, 36px);
+
+  background: #070b14;
+  color: #e8eef9;
+}
+
+
+/* ==========================================
+   HEADER AND FOOTER
+========================================== */
+
+.iss-heading,
+.iss-footer {
+
+  width: 100%;
+  max-width: 1450px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+
+.iss-kicker,
+.iss-online,
+.iss-return-bar span {
+
+  font-family: Consolas, monospace;
+
+  font-size: 11px;
+
+  letter-spacing: .12em;
+
+  color: #8da2c0;
+}
+
+
+.iss-heading h1 {
+
+  margin: 4px 0 0;
+
+  font-size: clamp(20px, 3vw, 34px);
+
+  font-weight: 800;
+
+  line-height: 1.15;
+
+  color: #f6b94d;
+}
+
+
+.iss-online {
+  color: #3ddc97;
+}
+
+
+/* ==========================================
+   MAIN CONTROL ROOM IMAGE
+========================================== */
+
+.iss-room {
+
+  position: relative;
+
+  width: min(
+    100%,
+    1450px,
+    calc((100svh - 150px) * 1.773)
+  );
+
+  overflow: hidden;
+
+  border: 1px solid #2c3f66;
+
+  border-radius: 12px;
+
+  box-shadow: 0 18px 60px #0008;
+}
+
+
+.iss-room img {
+
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  user-select: none;
+}
+
+
+/* ==========================================
+   CLICKABLE COMPUTER
+
+   These percentages correspond to the
+   monitor in your supplied picture.
+========================================== */
+
+.iss-monitor {
+
+  position: absolute;
+
+  left: 39.6%;
+  top: 60.5%;
+
+  width: 23%;
+  height: 30%;
+
+  border: 2px solid transparent;
+
+  border-radius: 10px;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    border-color .2s,
+    box-shadow .2s;
+}
+
+
+/* COMPUTER HOVER EFFECT */
+
+.iss-monitor:hover,
+.iss-monitor:focus-visible {
+
+  border-color: #3ddc97;
+
+  box-shadow:
+    0 0 24px #3ddc9777,
+    inset 0 0 20px #3ddc9722;
+
+  outline: 2px solid #f6b94d;
+
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.iss-footer p {
+
+  font-size: 13px;
+
+  color: #b8c9dd;
+}
+
+
+/* ==========================================
+   ACCESS AND RETURN BUTTONS
+========================================== */
+
+.iss-footer button,
+.iss-return-bar button {
+
+  cursor: pointer;
+
+  padding: 10px 16px;
+
+  border: 1px solid #f6b94d66;
+
+  border-radius: 8px;
+
+  color: #f6b94d;
+
+  background: #f6b94d10;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+
+.iss-footer button:hover,
+.iss-return-bar button:hover {
+
+  background: #f6b94d24;
+
+  border-color: #f6b94d;
+}
+
+
+.iss-footer button:focus-visible,
+.iss-return-bar button:focus-visible {
+
+  outline: 2px solid #f6b94d;
+
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   RETURN TO CABIN NAVIGATION
+========================================== */
+
+.iss-return-bar {
+
+  position: relative;
+
+  z-index: 11;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding: 10px 16px;
+
+  background: #0c1424;
+
+  border-bottom: 1px solid #1b2947;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 640px) {
+
+  .iss-heading,
+  .iss-footer {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+
+  .iss-room {
+    width: 100%;
+  }
+
+
+  .iss-footer button {
+    width: 100%;
+  }
+
+
+  .iss-return-bar span {
+    display: none;
+  }
+
+}
+
+
+@media (max-height: 500px) {
+
+  .iss-room {
+
+    width: 100%;
+
+    max-width: 800px;
+  }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .iss-monitor {
+    transition: none;
+  }
+
+}
+/* INLINE SVG CONTROL ROOM */
+
+.iss-vector {
+  width: 100%;
+  line-height: 0;
+}
+
+.iss-vector svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

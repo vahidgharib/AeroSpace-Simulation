@@ -1,0 +1,321 @@
+
+/* ==========================================
+   FLIGHT INTRODUCTION
+========================================== */
+
+.flight-intro {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px clamp(12px, 3vw, 40px);
+  background: #070b14;
+  color: #e8eef9;
+  animation: flightFade .6s ease-out;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.flight-header {
+  width: 100%;
+  max-width: 1450px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.flight-kicker {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: #8da2c0;
+  font-weight: 600;
+}
+
+.flight-header h1 {
+  margin: 5px 0 0;
+  color: #f6b94d;
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 800;
+}
+
+
+/* ==========================================
+   SKIP BUTTON
+========================================== */
+
+.flight-skip {
+  padding: 10px 16px;
+  border: 1px solid #f6b94d66;
+  border-radius: 8px;
+  background: #f6b94d10;
+  color: #f6b94d;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .2s;
+}
+
+.flight-skip:hover {
+  background: #f6b94d24;
+  border-color: #f6b94d;
+}
+
+.flight-skip:focus-visible {
+  outline: 2px solid #f6b94d;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   ANIMATED SPACE SCENE
+========================================== */
+
+.flight-stage {
+  width: 100%;
+  max-width: 1350px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #2c3f66;
+  border-radius: 14px;
+  background: #02050c;
+  box-shadow: 0 15px 60px #0008;
+}
+
+.flight-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.flight-svg-label {
+  font-family: Consolas, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  fill: #d7e7f7;
+}
+
+.flight-svg-small {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  fill: #8da2c0;
+}
+
+
+/* ==========================================
+   FLIGHT INFORMATION OVERLAY
+========================================== */
+
+.flight-hud {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  max-width: 55%;
+  padding: 16px 20px;
+  border: 1px solid #2c3f66;
+  border-radius: 10px;
+  background: #070b14cc;
+  backdrop-filter: blur(8px);
+}
+
+.flight-hud h2 {
+  margin: 5px 0;
+  font-size: clamp(16px, 2vw, 25px);
+  font-weight: 750;
+  color: #f6b94d;
+}
+
+.flight-message {
+  font-size: 12px;
+  color: #b7c8db;
+}
+
+.flight-hud .flight-docked {
+  color: #3ddc97;
+}
+
+.flight-warning {
+  color: #ff6b6b;
+  font-size: 12px;
+  font-weight: 700;
+  animation: flightBlink .8s infinite;
+}
+
+
+/* ==========================================
+   TELEMETRY PANELS
+========================================== */
+
+.flight-telemetry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 1350px;
+}
+
+.flight-stat {
+  padding: 14px 18px;
+  background: #0c1424;
+  border: 1px solid #1b2947;
+  border-radius: 10px;
+}
+
+.flight-stat p {
+  margin: 0 0 6px;
+  color: #8da2c0;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.flight-stat strong {
+  color: #e8eef9;
+  font-size: clamp(18px, 2vw, 26px);
+}
+
+.flight-stat .flight-countdown {
+  font-family: Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  color: #f6b94d;
+  letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   FLIGHT PROGRESS BAR
+========================================== */
+
+.flight-progress {
+  width: 100%;
+  max-width: 1350px;
+  height: 8px;
+  border: 1px solid #1b2947;
+  border-radius: 999px;
+  background: #0c1424;
+  overflow: hidden;
+}
+
+.flight-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #6fc3ff,
+    #3ddc97
+  );
+  box-shadow: 0 0 12px #6fc3ff;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.flight-footer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1350px;
+  gap: 12px;
+  color: #8da2c0;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+
+/* ==========================================
+   ANIMATION EFFECTS
+========================================== */
+
+.flight-thruster {
+  animation: flightEngine .12s ease-in-out infinite alternate;
+}
+
+.flight-beacon {
+  animation: flightBlink 1s infinite;
+}
+
+@keyframes flightEngine {
+  from {
+    opacity: .65;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes flightBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .35;
+  }
+}
+
+@keyframes flightFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 700px) {
+
+  .flight-telemetry {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flight-hud {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    max-width: 100%;
+    border-radius: 0;
+  }
+
+  .flight-header {
+    align-items: flex-start;
+  }
+
+  .flight-footer {
+    flex-direction: column;
+  }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .flight-intro,
+  .flight-thruster,
+  .flight-beacon,
+  .flight-warning {
+    animation: none;
+  }
+
+}
