@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://aurora26-backend.onrender.com/api/:path*"
+    }
+  ]
+}
